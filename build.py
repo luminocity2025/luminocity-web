@@ -2,25 +2,25 @@
 # -*- coding: utf-8 -*-
 """Static-site builder for luminocity-web.
 
-Everything under src/ is a source of truth that is never hand-edited:
+Everything under src/ is a source of truth:
 
-    src/prototype.html            the LuminoCity prototype, exported verbatim
-                                  from Claude as a self-contained bundle
-    src/legal/*.docx              the legal text, exported verbatim from Word
-    src/static/                   hand-written CSS and assets
-    src/CNAME                     optional; custom domain for GitHub Pages
+    src/*.html, src/invite/, src/assets/   the hand-written site
+    src/legal/terms-and-privacy.docx       the legal text, exported from Word
+    src/CNAME                              optional; custom domain for Pages
 
-The build writes _site/, which is what GitHub Pages serves:
+The build copies the site to _site/ and *generates* two pages into it:
 
-    _site/index.html              prototype + an injected legal footer
-    _site/terms/index.html        rendered from the .docx
-    _site/privacy/index.html      rendered from the .docx
-    _site/legal.css               copied from src/static/
+    _site/terms.html      rendered from the .docx
+    _site/privacy.html    rendered from the .docx
 
-Why a build step at all: both the prototype bundle and the legal text are
-*generated* artifacts. Editing them by hand means the edit is lost the next
-time either one is re-exported. So the footer link is injected at build time
-and the legal pages are rendered from the Word document on every build.
+Why: the .docx is the authority on the legal wording. A hand-written
+terms.html is a transcript of it, and a transcript drifts the first time the
+document is revised and someone forgets to retype it. Rendering the pages on
+every build means the published text cannot disagree with the signed-off one.
+
+The two generated pages borrow their nav and footer from an existing
+hand-written page (CHROME_SOURCE) rather than carrying their own copy, so a
+change to the site's nav reaches them automatically.
 
 Stdlib only, no dependencies -- run `python3 build.py`.
 """
@@ -28,7 +28,6 @@ Stdlib only, no dependencies -- run `python3 build.py`.
 from __future__ import annotations
 
 import html
-import json
 import re
 import shutil
 import sys
@@ -42,13 +41,16 @@ OUT = ROOT / "_site"
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
-# The two documents live in one .docx, split at its Title paragraphs, in order.
-LEGAL_PAGES = [
-    {"slug": "terms", "tab": "Terms", "heading": "Terms of Service"},
-    {"slug": "privacy", "tab": "Privacy", "heading": "Privacy Policy"},
-]
+# The page whose <nav> and <footer> the generated pages reuse.
+CHROME_SOURCE = "support.html"
 
-ORG = "LuminoCity Galactic, Inc."
+# The .docx holds both documents, split at its Title paragraphs, in this order.
+LEGAL_PAGES = [
+    {"file": "terms.html", "heading": "Terms of Service",
+     "description": "The Terms of Service for the LuminoCity app."},
+    {"file": "privacy.html", "heading": "Privacy Policy",
+     "description": "How the LuminoCity app collects, uses and shares personal information."},
+]
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -57,7 +59,7 @@ ORG = "LuminoCity Galactic, Inc."
 
 def paragraph_runs(para):
     """[[text, bold], ...] for one paragraph, merging runs of equal weight."""
-    out: list[list] = []
+    out: list = []
     for run in para.findall(W + "r"):
         rpr = run.find(W + "rPr")
         bold = rpr is not None and rpr.find(W + "b") is not None
@@ -90,10 +92,10 @@ def inline_html(runs):
 def read_legal_docx(path):
     """Split one .docx into a list of documents, one per Title paragraph."""
     with zipfile.ZipFile(path) as zf:
-        xml = zf.read("word/document.xml")
-    body = ET.fromstring(xml).find(W + "body")
+        document_xml = zf.read("word/document.xml")
+    body = ET.fromstring(document_xml).find(W + "body")
 
-    docs: list[dict] = []
+    docs: list = []
     for para in body.findall(W + "p"):
         style = paragraph_style(para)
         runs = paragraph_runs(para)
@@ -116,47 +118,44 @@ def read_legal_docx(path):
 
 
 # ──────────────────────────────────────────────────────────────────────
-# legal pages
+# rendering
 # ──────────────────────────────────────────────────────────────────────
 
-def anchor_for(heading):
-    numbered = re.match(r"(\d+)\.", heading)
-    if numbered:
-        return "section-%s" % numbered.group(1)
-    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+def extract_chrome(page_html):
+    """Pull the shared <nav> and <footer> out of a hand-written page."""
+    chrome = {}
+    for tag, pattern in (
+        ("nav", r'<nav class="wrap">.*?</nav>'),
+        ("footer", r"<footer>.*?</footer>"),
+    ):
+        found = re.findall(pattern, page_html, re.S)
+        if len(found) != 1:
+            raise SystemExit(
+                "build: expected exactly one <%s> in src/%s, found %d -- the "
+                "generated legal pages take their chrome from there"
+                % (tag, CHROME_SOURCE, len(found))
+            )
+        chrome[tag] = found[0]
+    return chrome
 
 
-def render_legal(doc, meta, other):
-    toc = "\n".join(
-        '        <li><a href="#%s">%s</a></li>' % (anchor_for(h), html.escape(h))
-        for kind, h in doc["blocks"] if kind == "h"
-    )
-
+def render_legal(doc, meta, chrome):
     body = []
     for kind, value in doc["blocks"]:
         if kind == "h":
+            # Section numbers are load-bearing: the text cross-references
+            # them ("as described in Section 8"), so they are kept, and each
+            # heading gets an id so those references can be linked to.
             numbered = re.match(r"(\d+)\.\s*(.*)", value)
             if numbered:
                 body.append(
-                    '      <h2 id="%s"><span class="num">%s</span>%s</h2>'
-                    % (anchor_for(value), numbered.group(1), html.escape(numbered.group(2)))
+                    '  <h2 id="section-%s">%s. %s</h2>'
+                    % (numbered.group(1), numbered.group(1), html.escape(numbered.group(2)))
                 )
             else:
-                body.append(
-                    '      <h2 id="%s">%s</h2>' % (anchor_for(value), html.escape(value))
-                )
+                body.append("  <h2>%s</h2>" % html.escape(value))
         else:
-            # A paragraph opening in bold is a run-in subhead in the source.
-            klass = ' class="runin"' if value.startswith("<strong>") else ""
-            body.append("      <p%s>%s</p>" % (klass, value))
-
-    def tab(page):
-        current = page["slug"] == meta["slug"]
-        return '    <a href="../%s/"%s>%s</a>' % (
-            page["slug"],
-            ' class="cur" aria-current="page"' if current else "",
-            html.escape(page["tab"]),
-        )
+            body.append("  <p>%s</p>" % value)
 
     return """<!DOCTYPE html>
 <html lang="en">
@@ -164,118 +163,33 @@ def render_legal(doc, meta, other):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{heading} — LuminoCity</title>
-<meta name="description" content="The {heading} for the LuminoCity app, from {org}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../legal.css">
+<meta name="description" content="{description}">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<a class="skip" href="#doc">Skip to content</a>
 
-<header class="top">
-  <a class="brand" href="../">
-    <span class="mark" aria-hidden="true"></span>
-    <span>LuminoCity</span>
-  </a>
-  <nav class="tabs" aria-label="Legal documents">
-{tabs}
-  </nav>
-</header>
+{nav}
 
-<main id="doc">
-  <div class="masthead">
-    <p class="eyebrow">Legal</p>
-    <h1>{heading}</h1>
-    <p class="updated">{updated}</p>
-  </div>
+<div class="docwrap">
+  <h1>{heading}</h1>
+  <p class="updated">{updated}</p>
 
-  <div class="layout">
-    <aside class="toc" aria-label="On this page">
-      <p class="toc-title">On this page</p>
-      <ol>
-{toc}
-      </ol>
-    </aside>
-
-    <article class="prose">
 {body}
-    </article>
-  </div>
-</main>
+</div>
 
-<footer class="foot">
-  <p>{org}</p>
-  <p><a href="../{other_slug}/">{other_heading}</a> · <a href="../">Back to LuminoCity</a></p>
-</footer>
+{footer}
+
 </body>
 </html>
 """.format(
         heading=html.escape(meta["heading"]),
+        description=html.escape(meta["description"]),
         updated=html.escape(doc["updated"]),
-        tabs="\n".join(tab(p) for p in LEGAL_PAGES),
-        toc=toc,
         body="\n".join(body),
-        other_slug=other["slug"],
-        other_heading=html.escape(other["heading"]),
-        org=html.escape(ORG),
+        nav=chrome["nav"],
+        footer=chrome["footer"],
     )
-
-
-# ──────────────────────────────────────────────────────────────────────
-# prototype: inject the legal footer
-# ──────────────────────────────────────────────────────────────────────
-
-# Relative, not root-relative, so the site works both at a domain root and
-# under a /<repo>/ project-pages path.
-FOOTER = """
-<style>
-.lc-legal-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;\
-justify-content:center;align-items:center;gap:10px;height:30px;padding:0 16px;\
-font:500 11px/1 'Figtree',system-ui,sans-serif;letter-spacing:.02em;\
-color:rgba(237,233,226,.34);background:linear-gradient(to top,rgba(10,9,13,.92),rgba(10,9,13,0));\
-pointer-events:none}
-.lc-legal-bar a{pointer-events:auto;color:inherit;text-decoration:none;padding:4px 2px}
-.lc-legal-bar a:hover,.lc-legal-bar a:focus-visible{color:#FFC93C;text-decoration:underline;\
-text-underline-offset:2px}
-.lc-legal-bar span{opacity:.5}
-@media (max-width:560px){.lc-legal-bar{font-size:10px;height:26px}}
-@media print{.lc-legal-bar{display:none}}
-</style>
-<footer class="lc-legal-bar">
-<a href="terms/">Terms of Service</a><span aria-hidden="true">·</span>\
-<a href="privacy/">Privacy Policy</a>
-</footer>
-"""
-
-TEMPLATE_OPEN = '<script type="__bundler/template">'
-
-
-def inject_legal_footer(bundle):
-    """Add the footer to the bundle's inner document, at build time.
-
-    The bundle ships the real page as a JSON string in a
-    `__bundler/template` script tag and swaps it in with
-    `document.documentElement.replaceWith(...)`, so markup added to the
-    outer wrapper is discarded when the app mounts. The footer therefore
-    goes into the template itself.
-    """
-    start = bundle.index(TEMPLATE_OPEN) + len(TEMPLATE_OPEN)
-    end = bundle.index("</script>", start)
-
-    template = json.loads(bundle[start:end])
-    marker = "</body></html>"
-    if template.count(marker) != 1:
-        raise SystemExit(
-            "build: expected exactly one %r in the bundle template, found %d"
-            % (marker, template.count(marker))
-        )
-    template = template.replace(marker, FOOTER + marker)
-
-    # `<\/` keeps a literal `</script>` in the payload from closing the
-    # script tag early; it is valid JSON and parses back to `</`.
-    encoded = json.dumps(template, ensure_ascii=False).replace("</", "<\\/")
-    return bundle[:start] + encoded + bundle[end:]
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -293,32 +207,38 @@ def main():
                ", ".join(p["heading"] for p in LEGAL_PAGES))
         )
 
+    for meta in LEGAL_PAGES:
+        if (SRC / meta["file"]).exists():
+            raise SystemExit(
+                "build: src/%s exists, but that page is generated from %s -- "
+                "edit the .docx instead, and delete the stray file"
+                % (meta["file"], docx[0].name)
+            )
+
     if OUT.exists():
         shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+
+    # The whole site, minus the legal sources, which are inputs not output.
+    shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns("legal", "CNAME"))
+    for path in sorted(OUT.rglob("*")):
+        if path.is_file():
+            print("  %-26s copied" % path.relative_to(ROOT))
+
+    chrome = extract_chrome((SRC / CHROME_SOURCE).read_text(encoding="utf-8"))
 
     for i, meta in enumerate(LEGAL_PAGES):
-        page = OUT / meta["slug"] / "index.html"
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(render_legal(docs[i], meta, LEGAL_PAGES[1 - i]), encoding="utf-8")
-        print("  %-24s %s" % (page.relative_to(ROOT), docs[i]["updated"]))
+        page = OUT / meta["file"]
+        page.write_text(render_legal(docs[i], meta, chrome), encoding="utf-8")
+        print("  %-26s generated from %s (%s)"
+              % (page.relative_to(ROOT), docx[0].name, docs[i]["updated"]))
 
-    bundle = (SRC / "prototype.html").read_text(encoding="utf-8")
-    (OUT / "index.html").write_text(inject_legal_footer(bundle), encoding="utf-8")
-    print("  %-24s prototype + legal footer" % "_site/index.html")
-
-    for asset in sorted((SRC / "static").iterdir()):
-        if asset.is_file():
-            shutil.copy2(asset, OUT / asset.name)
-            print("  %-24s copied" % ("_site/" + asset.name))
-
-    # Pages serves the output as-is; no Jekyll pass over the bundle.
+    # Pages serves the output as-is.
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     cname = SRC / "CNAME"
     if cname.exists():
         shutil.copy2(cname, OUT / "CNAME")
-        print("  %-24s %s" % ("_site/CNAME", cname.read_text().strip()))
+        print("  %-26s %s" % ("_site/CNAME", cname.read_text().strip()))
 
     print("built %s" % OUT.relative_to(ROOT))
 
