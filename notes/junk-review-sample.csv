@@ -1,0 +1,251 @@
+criterion,name,color,category,address,verdict_real_or_junk,what_the_filter_did
+strict,Gold Star Coffee Restaurant,green,Empanada Restaurant,"7th Ave, New York, NY 10001",,kept
+strict,The Qi,green,Tea Room,"New York, NY 10011",,flagged
+strict,smokey lounge,purple,Lounge,"New York, NY",,flagged
+strict,Cafe 10S,green,Café,"E 20th St & 2nd Ave, New York, NY 10003",,flagged
+strict,Luxamor,green,Tea Room,"176 Bleecker St (btwn Macdougal & Sullivan Sts), New York, NY 10012",,kept
+strict,Moonwalkers Restaurant,yellow,Restaurant,"101 Avenue A, New York, NY 10009",,kept
+strict,Cynthia's,blue,Seafood Restaurant,"212 W 14th St, New York, NY 10011",,kept
+strict,Okinii,yellow,Japanese Restaurant,"216 Thompson St, New York, NY 10012",,kept
+strict,Amsterdam Billiards & Bar,orange,Pool Hall,"110 E 11th St (btwn 3rd & 4th Ave), New York, NY 10003",,kept
+strict,Rou Rou Cafe,green,Café,"Greenwich and 7th Ave, New York, NY",,flagged
+strict,catbox,purple,Speakeasy,"New York, NY",,flagged
+strict,787 Coffee Co.,green,Coffee Shop,"204 W 10th St, New York, NY 10014",,kept
+strict,Kings,red,Night Club,"New York, NY 10009",,flagged
+strict,The Noortwyck,yellow,New American Restaurant,"289 Bleecker St, New York, NY 10014",,kept
+strict,Emily,yellow,Pizzeria,"35 Downing St (at Bedford St), New York, NY 10014",,kept
+strict,Sushi Katsuei,blue,Sushi Restaurant,"357 Avenue of the Americas (btwn W 4th St & Washington Pl), New York, NY 10014",,kept
+strict,The Rat Palace,orange,Dive Bar,"New York, NY",,flagged
+strict,Portias Fantasmic Rollerbus,red,Night Club,"New York, NY",,flagged
+strict,From Boat to Table,blue,Seafood Restaurant,"New York, NY",,flagged
+strict,El Garden Restaurant,yellow,Spanish Restaurant,"20 2nd Ave, New York, NY 10003",,kept
+strict,Apê da Deize,orange,Pub,"New York, NY",,flagged
+strict,Stone Street Coffee Company,green,Coffee Shop,"133 9th Ave (at W 18th St), New York, NY 10011",,kept
+strict,Beignet Cafe,green,Coffee Shop,"New York, NY 10003",,flagged
+strict,Season’d,yellow,Bistro,"75 9th Ave, New York, NY 10011",,kept
+strict,Cafe Hugo,green,Café,"525 Greenwich St, New York, NY 10013",,kept
+strict,Beer Hall,orange,Beer Garden,"29 2nd Ave (btw 1st & 2nd), New York, NY 10003",,kept
+strict,The Double Elvis - Bacon & Scotch Lounge,purple,Lounge,"New York, NY",,flagged
+strict,Triumph Restaurant,blue,Restaurant,"148 Bleecker St, New York, NY 10012",,kept
+strict,Joe's Pizza,green,Pizzeria,"7 Carmine St (at 6th Ave), New York, NY 10014",,kept
+strict,One Manhattan (tenjune),red,Music Venue,"New York, NY",,flagged
+strict,Buddies Coffee,green,Coffee Shop,"New York, NY 10002",,flagged
+strict,The Rusty Chocolatehole,orange,Karaoke Bar,"New York, NY",,flagged
+strict,Enoteca Wine Bar,purple,Wine Bar,"New York, NY 10012",,flagged
+strict,Paquita,green,Tea Room,"242 W 10th St, New York, NY 10014",,kept
+strict,Sound Edit 2 Studio,red,Music Venue,"160 Varick St, New York, NY 10013",,kept
+strict,Tom and Jerry's,orange,Dive Bar,"288 Elizabeth St (at E Houston St), New York, NY 10012",,kept
+strict,Summer Wind Cafe,green,Café,"New York, NY 10014",,flagged
+strict,קפה התחתית תל אביב ישראל,green,Café,"Linkolen, Tel aviv, NY 10003",,flagged
+strict,Koki Sunda,yellow,Diner,"Jl. Hasanuddin No. 1, Medan (Jl. Hasanuddin No .1), Medan, SUmatera Utara, NY 10003",,kept
+strict,Roostercat Hq,orange,Brewery,"New York, NY 10009",,flagged
+strict,Lhasa,yellow,Tibetan Restaurant,"177 1st Ave (at E 11th St), New York, NY 10003",,kept
+strict,Hard Water,green,Coffee Shop,"New York, NY 10002",,flagged
+strict,Second H&N Hideout,purple,Speakeasy,"New York, NY",,flagged
+strict,Brookie's Cookies,green,Bakery,"72 Christopher St, New York, NY 10014",,kept
+strict,WillsDog Manor,orange,Dive Bar,"New York, NY",,flagged
+strict,Bernie and Herbs,orange,Bar,"28 E 16th St, New York, NY 10003",,kept
+strict,The Grey Longboard,orange,Dive Bar,"East 21st Street (2nd Avenue), New York, NY 10010",,flagged
+strict,Lounge 18,purple,Lounge,"Apt 18, New York, NY 10003",,flagged
+strict,RVIP Lounge,orange,Karaoke Bar,"New York, NY",,flagged
+strict,Out of Ordinary,red,Night Club,"48 W 21st St, New York, NY 10010",,kept
+balanced,Experience Bar,green,Coffee Shop,"61 9th Ave, New York, NY 10011",,kept
+balanced,607 Lounge,red,Lounge,"75 3rd Ave, New York, NY 10003",,flagged
+balanced,Buddies Coffee,green,Coffee Shop,"New York, NY 10002",,flagged
+balanced,Portias Fantasmic Rollerbus,red,Night Club,"New York, NY",,flagged
+balanced,Amsterdam Billiards & Bar,orange,Pool Hall,"110 E 11th St (btwn 3rd & 4th Ave), New York, NY 10003",,kept
+balanced,Enoteca Wine Bar,purple,Wine Bar,"New York, NY 10012",,flagged
+balanced,Emily,yellow,Pizzeria,"35 Downing St (at Bedford St), New York, NY 10014",,kept
+balanced,Joe's Pizza,green,Pizzeria,"7 Carmine St (at 6th Ave), New York, NY 10014",,kept
+balanced,Lhasa,yellow,Tibetan Restaurant,"177 1st Ave (at E 11th St), New York, NY 10003",,kept
+balanced,Sushi Katsuei,blue,Sushi Restaurant,"357 Avenue of the Americas (btwn W 4th St & Washington Pl), New York, NY 10014",,kept
+balanced,Offside NYC,orange,Sports Bar,"98 Avenue A, New York, NY 10009",,kept
+balanced,Tom and Jerry's,orange,Dive Bar,"288 Elizabeth St (at E Houston St), New York, NY 10012",,kept
+balanced,Beer Hall,orange,Beer Garden,"29 2nd Ave (btw 1st & 2nd), New York, NY 10003",,kept
+balanced,The Double Elvis - Bacon & Scotch Lounge,purple,Lounge,"New York, NY",,flagged
+balanced,smokey lounge,purple,Lounge,"New York, NY",,flagged
+balanced,Paquita,green,Tea Room,"242 W 10th St, New York, NY 10014",,kept
+balanced,Luxamor,green,Tea Room,"176 Bleecker St (btwn Macdougal & Sullivan Sts), New York, NY 10012",,kept
+balanced,Groove NYC,orange,Music Venue,"125 Macdougal St (at 3rd St), New York, NY 10012",,kept
+balanced,Season’d,yellow,Bistro,"75 9th Ave, New York, NY 10011",,kept
+balanced,CREATETHE ESPRESSO BAR,green,Café,"116 W Houston St Apt 2 (Sullivan), New York, NY 10012",,kept
+balanced,RVIP Lounge,orange,Karaoke Bar,"New York, NY",,flagged
+balanced,Stone Street Coffee Company,green,Coffee Shop,"133 9th Ave (at W 18th St), New York, NY 10011",,kept
+balanced,Triumph Restaurant,blue,Restaurant,"148 Bleecker St, New York, NY 10012",,kept
+balanced,Barsys Speakeasy,purple,Speakeasy,"401 W 14th St, New York, NY 10014",,flagged
+balanced,Out of Ordinary,red,Night Club,"48 W 21st St, New York, NY 10010",,flagged
+balanced,Sound Edit 2 Studio,red,Music Venue,"160 Varick St, New York, NY 10013",,flagged
+balanced,Koki Sunda,yellow,Diner,"Jl. Hasanuddin No. 1, Medan (Jl. Hasanuddin No .1), Medan, SUmatera Utara, NY 10003",,kept
+balanced,The Noortwyck,yellow,New American Restaurant,"289 Bleecker St, New York, NY 10014",,kept
+balanced,Cafe Hugo,green,Café,"525 Greenwich St, New York, NY 10013",,kept
+balanced,Okinii,yellow,Japanese Restaurant,"216 Thompson St, New York, NY 10012",,kept
+balanced,Cynthia's,blue,Seafood Restaurant,"212 W 14th St, New York, NY 10011",,kept
+balanced,El Garden Restaurant,yellow,Spanish Restaurant,"20 2nd Ave, New York, NY 10003",,kept
+balanced,Summer Wind Cafe,green,Café,"New York, NY 10014",,flagged
+balanced,Second H&N Hideout,purple,Speakeasy,"New York, NY",,flagged
+balanced,Cafewal,green,Café,"602 E 12th St, New York, NY 10009",,flagged
+balanced,Stagediving To World/inferno,red,Concert Hall,"119 E 11th St, New York, NY 10003",,flagged
+balanced,Moonwalkers Restaurant,yellow,Restaurant,"101 Avenue A, New York, NY 10009",,kept
+balanced,From Boat to Table,blue,Seafood Restaurant,"New York, NY",,flagged
+balanced,The Terrace Club,purple,Speakeasy,"385 1st Ave, New York, NY 10010",,flagged
+balanced,Bella Dea,blue,Seafood Restaurant,"27 Morton St, New York, NY 10014",,kept
+balanced,Kings,red,Night Club,"New York, NY 10009",,flagged
+balanced,Cafe 10S,green,Café,"E 20th St & 2nd Ave, New York, NY 10003",,flagged
+balanced,Gold Star Coffee Restaurant,green,Empanada Restaurant,"7th Ave, New York, NY 10001",,flagged
+balanced,Beignet Cafe,green,Coffee Shop,"New York, NY 10003",,flagged
+balanced,787 Coffee Co.,green,Coffee Shop,"204 W 10th St, New York, NY 10014",,kept
+balanced,Ben's Beer Fridge,purple,Speakeasy,"15 Stuyvesant Oval, New York, NY 10009",,flagged
+balanced,Roostercat Hq,orange,Brewery,"New York, NY 10009",,flagged
+balanced,קפה התחתית תל אביב ישראל,green,Café,"Linkolen, Tel aviv, NY 10003",,flagged
+balanced,Brookie's Cookies,green,Bakery,"72 Christopher St, New York, NY 10014",,flagged
+balanced,Bernie and Herbs,orange,Bar,"28 E 16th St, New York, NY 10003",,flagged
+nightlife,Lhasa,yellow,Tibetan Restaurant,"177 1st Ave (at E 11th St), New York, NY 10003",,kept
+nightlife,Music Room,red,Music Venue,"250 Mercer St, New York, NY 10012",,flagged
+nightlife,Cynthia's,blue,Seafood Restaurant,"212 W 14th St, New York, NY 10011",,kept
+nightlife,Koki Sunda,yellow,Diner,"Jl. Hasanuddin No. 1, Medan (Jl. Hasanuddin No .1), Medan, SUmatera Utara, NY 10003",,kept
+nightlife,The Noortwyck,yellow,New American Restaurant,"289 Bleecker St, New York, NY 10014",,kept
+nightlife,smokey lounge,purple,Lounge,"New York, NY",,flagged
+nightlife,El Garden Restaurant,yellow,Spanish Restaurant,"20 2nd Ave, New York, NY 10003",,kept
+nightlife,Tom and Jerry's,orange,Dive Bar,"288 Elizabeth St (at E Houston St), New York, NY 10012",,kept
+nightlife,Second H&N Hideout,purple,Speakeasy,"New York, NY",,flagged
+nightlife,Bar CSA,red,Night Club,"New York, NY",,flagged
+nightlife,787 Coffee Co.,green,Coffee Shop,"204 W 10th St, New York, NY 10014",,kept
+nightlife,Brookie's Cookies,green,Bakery,"72 Christopher St, New York, NY 10014",,kept
+nightlife,Georgie's,orange,Rock Club,"168 Delancey St (Clinton St), New York, NY 10002",,flagged
+nightlife,The Double Elvis - Bacon & Scotch Lounge,purple,Lounge,"New York, NY",,flagged
+nightlife,Speak Softly,purple,Speakeasy,"176 8th Ave, New York, NY 10011",,flagged
+nightlife,Lounge 18,purple,Lounge,"Apt 18, New York, NY 10003",,flagged
+nightlife,Portias Fantasmic Rollerbus,red,Night Club,"New York, NY",,flagged
+nightlife,PC Mobil,red,Night Club,"New York, NY 10003",,flagged
+nightlife,Joe's Pizza,green,Pizzeria,"7 Carmine St (at 6th Ave), New York, NY 10014",,kept
+nightlife,Triumph Restaurant,blue,Restaurant,"148 Bleecker St, New York, NY 10012",,kept
+nightlife,Amsterdam Billiards & Bar,orange,Pool Hall,"110 E 11th St (btwn 3rd & 4th Ave), New York, NY 10003",,kept
+nightlife,Season’d,yellow,Bistro,"75 9th Ave, New York, NY 10011",,kept
+nightlife,Barsys Speakeasy,purple,Speakeasy,"401 W 14th St, New York, NY 10014",,flagged
+nightlife,Sound Edit 2 Studio,red,Music Venue,"160 Varick St, New York, NY 10013",,flagged
+nightlife,Kings,red,Night Club,"New York, NY 10009",,flagged
+nightlife,catbox,purple,Speakeasy,"New York, NY",,flagged
+nightlife,Sushi Katsuei,blue,Sushi Restaurant,"357 Avenue of the Americas (btwn W 4th St & Washington Pl), New York, NY 10014",,kept
+nightlife,One Manhattan (tenjune),red,Music Venue,"New York, NY",,flagged
+nightlife,Bernie and Herbs,orange,Bar,"28 E 16th St, New York, NY 10003",,kept
+nightlife,Gold Star Coffee Restaurant,green,Empanada Restaurant,"7th Ave, New York, NY 10001",,kept
+nightlife,Okinii,yellow,Japanese Restaurant,"216 Thompson St, New York, NY 10012",,kept
+nightlife,Thank You Brady,purple,Speakeasy,"300 West St, New York, NY 10013",,flagged
+nightlife,Ben's Beer Fridge,purple,Speakeasy,"15 Stuyvesant Oval, New York, NY 10009",,flagged
+nightlife,rave,red,Concert Hall,New York,,flagged
+nightlife,Cafe Hugo,green,Café,"525 Greenwich St, New York, NY 10013",,kept
+nightlife,Emily,yellow,Pizzeria,"35 Downing St (at Bedford St), New York, NY 10014",,kept
+nightlife,Summer Wind Cafe,green,Café,"New York, NY 10014",,kept
+nightlife,Fidelio,red,Night Club,"15 Watts St (W Broadway), New York, NY 10013",,flagged
+nightlife,Moonwalkers Restaurant,yellow,Restaurant,"101 Avenue A, New York, NY 10009",,kept
+nightlife,Out of Ordinary,red,Night Club,"48 W 21st St, New York, NY 10010",,flagged
+nightlife,The Terrace Club,purple,Speakeasy,"385 1st Ave, New York, NY 10010",,flagged
+nightlife,607 Lounge,red,Lounge,"75 3rd Ave, New York, NY 10003",,flagged
+nightlife,Roostercat Hq,orange,Brewery,"New York, NY 10009",,kept
+nightlife,Ny Ms,red,Concert Hall,"New York, NY",,flagged
+nightlife,Whiskey Friday,purple,Speakeasy,"Spring St & Crosby St, New York, NY 10012",,flagged
+nightlife,Beer Hall,orange,Beer Garden,"29 2nd Ave (btw 1st & 2nd), New York, NY 10003",,kept
+nightlife,Stone Street Coffee Company,green,Coffee Shop,"133 9th Ave (at W 18th St), New York, NY 10011",,kept
+nightlife,Paquita,green,Tea Room,"242 W 10th St, New York, NY 10014",,kept
+nightlife,Luxamor,green,Tea Room,"176 Bleecker St (btwn Macdougal & Sullivan Sts), New York, NY 10012",,kept
+nightlife,Stagediving To World/inferno,red,Concert Hall,"119 E 11th St, New York, NY 10003",,flagged
+combined,Hard Water,green,Coffee Shop,"New York, NY 10002",,flagged
+combined,Stagediving To World/inferno,red,Concert Hall,"119 E 11th St, New York, NY 10003",,flagged
+combined,787 Coffee Co.,green,Coffee Shop,"204 W 10th St, New York, NY 10014",,kept
+combined,Kings,red,Night Club,"New York, NY 10009",,flagged
+combined,Joe's Pizza,green,Pizzeria,"7 Carmine St (at 6th Ave), New York, NY 10014",,kept
+combined,Roostercat Hq,orange,Brewery,"New York, NY 10009",,flagged
+combined,קפה התחתית תל אביב ישראל,green,Café,"Linkolen, Tel aviv, NY 10003",,flagged
+combined,Sound Edit 2 Studio,red,Music Venue,"160 Varick St, New York, NY 10013",,flagged
+combined,Summer Wind Cafe,green,Café,"New York, NY 10014",,flagged
+combined,The Noortwyck,yellow,New American Restaurant,"289 Bleecker St, New York, NY 10014",,kept
+combined,Barsys Speakeasy,purple,Speakeasy,"401 W 14th St, New York, NY 10014",,flagged
+combined,Amsterdam Billiards & Bar,orange,Pool Hall,"110 E 11th St (btwn 3rd & 4th Ave), New York, NY 10003",,kept
+combined,Cafe Hugo,green,Café,"525 Greenwich St, New York, NY 10013",,kept
+combined,Bernie and Herbs,orange,Bar,"28 E 16th St, New York, NY 10003",,kept
+combined,Luxamor,green,Tea Room,"176 Bleecker St (btwn Macdougal & Sullivan Sts), New York, NY 10012",,kept
+combined,smokey lounge,purple,Lounge,"New York, NY",,flagged
+combined,RVIP Lounge,orange,Karaoke Bar,"New York, NY",,flagged
+combined,Koki Sunda,yellow,Diner,"Jl. Hasanuddin No. 1, Medan (Jl. Hasanuddin No .1), Medan, SUmatera Utara, NY 10003",,kept
+combined,Paquita,green,Tea Room,"242 W 10th St, New York, NY 10014",,kept
+combined,Rou Rou Cafe,green,Café,"Greenwich and 7th Ave, New York, NY",,flagged
+combined,Sushi Katsuei,blue,Sushi Restaurant,"357 Avenue of the Americas (btwn W 4th St & Washington Pl), New York, NY 10014",,kept
+combined,Cafe 10S,green,Café,"E 20th St & 2nd Ave, New York, NY 10003",,flagged
+combined,Stone Street Coffee Company,green,Coffee Shop,"133 9th Ave (at W 18th St), New York, NY 10011",,kept
+combined,Enoteca Wine Bar,purple,Wine Bar,"New York, NY 10012",,flagged
+combined,Ben's Beer Fridge,purple,Speakeasy,"15 Stuyvesant Oval, New York, NY 10009",,flagged
+combined,The Double Elvis - Bacon & Scotch Lounge,purple,Lounge,"New York, NY",,flagged
+combined,Lhasa,yellow,Tibetan Restaurant,"177 1st Ave (at E 11th St), New York, NY 10003",,kept
+combined,Out of Ordinary,red,Night Club,"48 W 21st St, New York, NY 10010",,flagged
+combined,Gold Star Coffee Restaurant,green,Empanada Restaurant,"7th Ave, New York, NY 10001",,kept
+combined,Beignet Cafe,green,Coffee Shop,"New York, NY 10003",,flagged
+combined,Groove NYC,orange,Music Venue,"125 Macdougal St (at 3rd St), New York, NY 10012",,kept
+combined,Season’d,yellow,Bistro,"75 9th Ave, New York, NY 10011",,kept
+combined,Okinii,yellow,Japanese Restaurant,"216 Thompson St, New York, NY 10012",,kept
+combined,Beer Hall,orange,Beer Garden,"29 2nd Ave (btw 1st & 2nd), New York, NY 10003",,kept
+combined,El Garden Restaurant,yellow,Spanish Restaurant,"20 2nd Ave, New York, NY 10003",,kept
+combined,Cynthia's,blue,Seafood Restaurant,"212 W 14th St, New York, NY 10011",,kept
+combined,Second H&N Hideout,purple,Speakeasy,"New York, NY",,flagged
+combined,Brookie's Cookies,green,Bakery,"72 Christopher St, New York, NY 10014",,kept
+combined,607 Lounge,red,Lounge,"75 3rd Ave, New York, NY 10003",,flagged
+combined,Tom and Jerry's,orange,Dive Bar,"288 Elizabeth St (at E Houston St), New York, NY 10012",,kept
+combined,Emily,yellow,Pizzeria,"35 Downing St (at Bedford St), New York, NY 10014",,kept
+combined,Moonwalkers Restaurant,yellow,Restaurant,"101 Avenue A, New York, NY 10009",,kept
+combined,Triumph Restaurant,blue,Restaurant,"148 Bleecker St, New York, NY 10012",,kept
+combined,Buddies Coffee,green,Coffee Shop,"New York, NY 10002",,flagged
+combined,From Boat to Table,blue,Seafood Restaurant,"New York, NY",,flagged
+combined,Offside NYC,orange,Sports Bar,"98 Avenue A, New York, NY 10009",,kept
+combined,The Grey Longboard,orange,Dive Bar,"East 21st Street (2nd Avenue), New York, NY 10010",,flagged
+combined,Portias Fantasmic Rollerbus,red,Night Club,"New York, NY",,flagged
+combined,The Qi,green,Tea Room,"New York, NY 10011",,flagged
+combined,The Terrace Club,purple,Speakeasy,"385 1st Ave, New York, NY 10010",,flagged
+aggressive,Spanky & Darla's,orange,Dive Bar,"140 1st Ave (at St. Marks Pl.), New York, NY 10009",,kept
+aggressive,RVIP Lounge,orange,Karaoke Bar,"New York, NY",,flagged
+aggressive,Bella Dea,blue,Seafood Restaurant,"27 Morton St, New York, NY 10014",,kept
+aggressive,El Garden Restaurant,yellow,Spanish Restaurant,"20 2nd Ave, New York, NY 10003",,flagged
+aggressive,Citizens Of Soho,yellow,Coffee Shop,"201 Lafayette St (at Kenmare), New York, NY 10012",,kept
+aggressive,Sound Edit 2 Studio,red,Music Venue,"160 Varick St, New York, NY 10013",,flagged
+aggressive,Lhasa,yellow,Tibetan Restaurant,"177 1st Ave (at E 11th St), New York, NY 10003",,kept
+aggressive,Okinii,yellow,Japanese Restaurant,"216 Thompson St, New York, NY 10012",,kept
+aggressive,Amsterdam Billiards & Bar,orange,Pool Hall,"110 E 11th St (btwn 3rd & 4th Ave), New York, NY 10003",,kept
+aggressive,Friend of a Farmer,yellow,American Restaurant,"77 Irving Pl (btwn E 18th & E 19th St), New York, NY 10003",,kept
+aggressive,Butter Studio Soho,red,Music Venue,"532 Broadway (Prince), New York, NY 10012",,flagged
+aggressive,Luxamor,green,Tea Room,"176 Bleecker St (btwn Macdougal & Sullivan Sts), New York, NY 10012",,kept
+aggressive,Bernie and Herbs,orange,Bar,"28 E 16th St, New York, NY 10003",,flagged
+aggressive,Barsys Speakeasy,purple,Speakeasy,"401 W 14th St, New York, NY 10014",,flagged
+aggressive,Emily,yellow,Pizzeria,"35 Downing St (at Bedford St), New York, NY 10014",,kept
+aggressive,Brookie's Cookies,green,Bakery,"72 Christopher St, New York, NY 10014",,flagged
+aggressive,Cynthia's,blue,Seafood Restaurant,"212 W 14th St, New York, NY 10011",,flagged
+aggressive,Empire Cake,green,Cupcake Shop,"450 6th Ave, New York, NY 10011",,flagged
+aggressive,Offside NYC,orange,Sports Bar,"98 Avenue A, New York, NY 10009",,kept
+aggressive,Second H&N Hideout,purple,Speakeasy,"New York, NY",,flagged
+aggressive,Stone Street Coffee Company,green,Coffee Shop,"133 9th Ave (at W 18th St), New York, NY 10011",,kept
+aggressive,Koki Sunda,yellow,Diner,"Jl. Hasanuddin No. 1, Medan (Jl. Hasanuddin No .1), Medan, SUmatera Utara, NY 10003",,flagged
+aggressive,Beer Hall,orange,Beer Garden,"29 2nd Ave (btw 1st & 2nd), New York, NY 10003",,kept
+aggressive,Noa,green,Bakery,"90 Greenwich Ave, New York, NY 10011",,flagged
+aggressive,Cafe Hugo,green,Café,"525 Greenwich St, New York, NY 10013",,flagged
+aggressive,Triumph Restaurant,blue,Restaurant,"148 Bleecker St, New York, NY 10012",,flagged
+aggressive,Ben's Beer Fridge,purple,Speakeasy,"15 Stuyvesant Oval, New York, NY 10009",,flagged
+aggressive,Experience Bar,green,Coffee Shop,"61 9th Ave, New York, NY 10011",,flagged
+aggressive,Dig Inn,green,American Restaurant,"691 Broadway, New York, NY 10012",,kept
+aggressive,Season’d,yellow,Bistro,"75 9th Ave, New York, NY 10011",,kept
+aggressive,Out of Ordinary,red,Night Club,"48 W 21st St, New York, NY 10010",,flagged
+aggressive,Joe's Pizza,green,Pizzeria,"7 Carmine St (at 6th Ave), New York, NY 10014",,kept
+aggressive,Tom and Jerry's,orange,Dive Bar,"288 Elizabeth St (at E Houston St), New York, NY 10012",,kept
+aggressive,787 Coffee Co.,green,Coffee Shop,"204 W 10th St, New York, NY 10014",,flagged
+aggressive,Roostercat Hq,orange,Brewery,"New York, NY 10009",,flagged
+aggressive,The Noortwyck,yellow,New American Restaurant,"289 Bleecker St, New York, NY 10014",,kept
+aggressive,Summer Wind Cafe,green,Café,"New York, NY 10014",,flagged
+aggressive,Riverdance Management Co.,purple,Concert Hall,"New York, NY 10012",,flagged
+aggressive,Gold Star Coffee Restaurant,green,Empanada Restaurant,"7th Ave, New York, NY 10001",,flagged
+aggressive,Il Mulino New York,blue,Italian Restaurant,"86 W 3rd St (btwn Sullivan & Thompson St), New York, NY 10012",,kept
+aggressive,Cho-Ko,green,Japanese Restaurant,"59 1st Ave (btwn 3rd & 4th St), New York, NY 10003",,kept
+aggressive,Moonwalkers Restaurant,yellow,Restaurant,"101 Avenue A, New York, NY 10009",,flagged
+aggressive,607 Lounge,red,Lounge,"75 3rd Ave, New York, NY 10003",,flagged
+aggressive,Sushi Katsuei,blue,Sushi Restaurant,"357 Avenue of the Americas (btwn W 4th St & Washington Pl), New York, NY 10014",,kept
+aggressive,Groove NYC,orange,Music Venue,"125 Macdougal St (at 3rd St), New York, NY 10012",,kept
+aggressive,The Uncommons,yellow,Gaming Cafe,"230 Thompson St (at W 3rd St), New York, NY 10012",,kept
+aggressive,NYC Love Street Coffee,green,Food Truck,"New York, NY 10005",,kept
+aggressive,CREATETHE ESPRESSO BAR,green,Café,"116 W Houston St Apt 2 (Sullivan), New York, NY 10012",,flagged
+aggressive,Paquita,green,Tea Room,"242 W 10th St, New York, NY 10014",,kept
+aggressive,Buzzfeed Conference Room,orange,Dive Bar,"New York, NY",,kept

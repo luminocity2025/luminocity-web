@@ -1,0 +1,7 @@
+# Build output — regenerate with `python3 build.py`, never commit it.
+_site/
+
+.DS_Store
+._*
+__pycache__/
+*.pyc
