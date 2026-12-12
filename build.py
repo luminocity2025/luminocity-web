@@ -235,10 +235,19 @@ def main():
     # Pages serves the output as-is.
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
+    # The custom domain. GitHub's Pages UI commits CNAME to the repo ROOT
+    # when a domain is set, so that is the canonical place for it -- the
+    # domain stays editable from the GitHub UI with no code change. The
+    # deploy needs it inside the artifact, so copy it through. src/CNAME
+    # wins if someone would rather keep it with the other sources.
     cname = SRC / "CNAME"
+    if not cname.exists():
+        cname = ROOT / "CNAME"
     if cname.exists():
         shutil.copy2(cname, OUT / "CNAME")
         print("  %-26s %s" % ("_site/CNAME", cname.read_text().strip()))
+    else:
+        print("  note: no CNAME found; the site will serve at *.github.io")
 
     print("built %s" % OUT.relative_to(ROOT))
 

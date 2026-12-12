@@ -71,11 +71,34 @@ Section numbers in the legal pages are load-bearing — the text cross-reference
 them ("as described in Section 8") — so they are preserved, and each heading
 carries an `id` like `#section-8`.
 
+## Deployment, and the one setting it depends on
+
+Pages **Source must be set to "GitHub Actions"** — Settings → Pages → Build
+and deployment → Source.
+
+This is not optional and it is not visible from the code. With the default
+"Deploy from a branch", GitHub ignores the workflow entirely and runs its own
+Jekyll build over the repo root. There is no `index.html` there (the site
+lives in `src/`), so Jekyll falls back to rendering `README.md` and the
+published site is this file. That is the symptom to recognise: a working
+domain, valid TLS, and a page titled with the repo description.
+
+With the source set correctly, every push to `main` runs
+`.github/workflows/pages.yml`, which runs `build.py` and deploys `_site/`.
+
+`build.py` writes `.nojekyll` into the output so Pages serves the files as
+they are.
+
 ## Custom domain
 
-Put the bare hostname in `src/CNAME` (one line, no scheme), commit, and point
-DNS at GitHub Pages. The build copies it to `_site/CNAME`, which is what the
-Pages deployment reads.
+The domain is `luminocityapp.com`, held in `CNAME` at the repo root, which is
+where GitHub's Pages UI writes it when you set a custom domain. Leave it
+there and keep managing the domain from the UI; the build copies it into
+`_site/CNAME` so the deployment keeps it. (A `src/CNAME` takes precedence if
+you would rather keep it with the other sources.)
+
+DNS is the apex A records pointing at GitHub Pages
+(185.199.108–111.153).
 
 ## History
 
