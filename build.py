@@ -28,6 +28,7 @@ Stdlib only, no dependencies -- run `python3 build.py`.
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import sys
@@ -193,6 +194,91 @@ def render_legal(doc, meta, chrome):
 
 
 # ──────────────────────────────────────────────────────────────────────
+# app links
+# ──────────────────────────────────────────────────────────────────────
+
+def check_app_links():
+    """
+    Fail the build if the Universal Link / App Link association files did
+    not survive into _site, or still carry a placeholder.
+
+    These two files are what make https://luminocityapp.com/add-friend/<user>
+    open the app instead of this website. They fail *silently* -- iOS and
+    Android just quietly stop intercepting the link and the visitor gets
+    404.html instead -- so nothing surfaces a mistake here except someone
+    noticing that invite QR codes feel broken. Hence a build-time check.
+
+    `.well-known` starts with a dot, which is exactly the kind of path a
+    copy step or a host grows a habit of skipping, so presence is worth
+    asserting rather than assuming.
+    """
+    well_known = OUT / ".well-known"
+
+    aasa = well_known / "apple-app-site-association"
+    if not aasa.exists():
+        raise SystemExit(
+            "build: _site/.well-known/apple-app-site-association is missing -- "
+            "iOS universal links will not work. It should have been copied "
+            "from src/.well-known/."
+        )
+
+    try:
+        parsed = json.loads(aasa.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit("build: apple-app-site-association is not valid JSON: %s" % exc)
+
+    app_ids = [
+        app_id
+        for detail in parsed.get("applinks", {}).get("details", [])
+        for app_id in detail.get("appIDs", [])
+    ]
+    if not app_ids:
+        raise SystemExit("build: apple-app-site-association lists no appIDs")
+    for app_id in app_ids:
+        # The Team ID prefix is the half that cannot be guessed from the
+        # repo, so it is the half most likely to ship unfilled.
+        if "__" in app_id or not re.match(r"^[A-Z0-9]{10}\.", app_id):
+            raise SystemExit(
+                "build: appID %r does not start with a 10-character Apple Team "
+                "ID -- check src/.well-known/apple-app-site-association" % app_id
+            )
+
+    links = well_known / "assetlinks.json"
+    if not links.exists():
+        raise SystemExit(
+            "build: _site/.well-known/assetlinks.json is missing -- Android "
+            "App Links will not work."
+        )
+
+    try:
+        statements = json.loads(links.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit("build: assetlinks.json is not valid JSON: %s" % exc)
+
+    fingerprints = [
+        fp
+        for statement in statements
+        for fp in statement.get("target", {}).get("sha256_cert_fingerprints", [])
+    ]
+    if not fingerprints:
+        raise SystemExit("build: assetlinks.json lists no sha256_cert_fingerprints")
+    for fingerprint in fingerprints:
+        # Digital Asset Links only accepts SHA-256. A SHA-1 pasted here --
+        # easy to do, since the Play Console page shows both, and the Google
+        # Maps key restriction wants the SHA-1 -- fails verification with no
+        # error anywhere.
+        if len(fingerprint.split(":")) != 32:
+            raise SystemExit(
+                "build: %r is not a SHA-256 fingerprint (expected 32 colon-"
+                "separated bytes, got %d). Digital Asset Links rejects SHA-1."
+                % (fingerprint, len(fingerprint.split(":")))
+            )
+
+    print("  %-26s %d appID(s), %d Android fingerprint(s)"
+          % ("_site/.well-known", len(app_ids), len(fingerprints)))
+
+
+# ──────────────────────────────────────────────────────────────────────
 
 def main():
     docx = sorted(SRC.glob("legal/*.docx"))
@@ -248,6 +334,8 @@ def main():
         print("  %-26s %s" % ("_site/CNAME", cname.read_text().strip()))
     else:
         print("  note: no CNAME found; the site will serve at *.github.io")
+
+    check_app_links()
 
     print("built %s" % OUT.relative_to(ROOT))
 

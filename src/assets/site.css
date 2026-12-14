@@ -23,7 +23,7 @@ body {
 a { color: inherit; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-/* Nav (shared across every content page; invite/index.html intentionally opts out) */
+/* Nav (shared across every content page; 404.html intentionally opts out) */
 nav.wrap {
   display: flex;
   align-items: center;

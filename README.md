@@ -9,9 +9,10 @@ and the app's legal documents.
 | `support.html` | Support / FAQ |
 | `guidelines.html` | Community Guidelines |
 | `delete-account.html` | Account deletion, as required by the App Store |
-| `invite/` | Friend-invite redirect to the app stores |
+| `404.html` | Not-found page, and the friend-invite store fallback — see below |
 | `terms.html` | Terms of Service — **generated**, see below |
 | `privacy.html` | Privacy Policy — **generated**, see below |
+| `.well-known/` | Universal Link / App Link association files — see below |
 
 ## Why there is a build step
 
@@ -33,7 +34,8 @@ unchanged.
 
 ```
 src/index.html, support.html, ...   the hand-written site
-src/invite/, src/assets/            ditto
+src/404.html, src/assets/           ditto
+src/.well-known/                    app-link association files (see below)
 src/legal/terms-and-privacy.docx    exported verbatim from Word — do not edit here
 src/CNAME                           optional; custom domain (see below)
 build.py                            stdlib-only static builder
@@ -70,6 +72,72 @@ chrome source still has exactly one `<nav>` and one `<footer>`.
 Section numbers in the legal pages are load-bearing — the text cross-references
 them ("as described in Section 8") — so they are preserved, and each heading
 carries an `id` like `#section-8`.
+
+## Universal Links / App Links
+
+`src/.well-known/` is what makes `https://luminocityapp.com/add-friend/<username>`
+open the LuminoCity app instead of this website. The OS fetches those two
+files from this domain to verify that the site and the app are controlled by
+the same party. The matching app-side config lives in the `luminocity` repo:
+`ios.associatedDomains` and `android.intentFilters` in `app.json`, and
+`INVITE_LINK_HOST` in `lib/inviteLink.ts`. **Changing the domain or the path
+means changing both repos.**
+
+Only `/add-friend/*` is claimed, not the whole domain — otherwise the privacy
+policy and support pages would open in the app instead of a browser.
+
+`src/404.html` is the other half. A static host cannot serve a dynamic path,
+but GitHub Pages returns `404.html` for any unmatched URL, so that page reads
+the username out of `location.pathname` and offers the two app stores. The
+HTTP status stays 404, which no visitor ever sees. It only renders the invite
+variant for an exact `/add-friend/<single-segment>` match; every other
+unmatched path gets an ordinary "page doesn't exist" and is deliberately
+*not* bounced to an app store.
+
+This page is reached **only** by visitors without the app. When the app is
+installed, iOS and Android intercept the link before any HTTP request
+happens.
+
+### When the app is first uploaded to Google Play
+
+`assetlinks.json` currently carries the **debug** keystore's SHA-256, which is
+what makes App Links work in internal `preview` builds. Production ships
+signed by Google's app-signing key instead, so its SHA-256 — from Play Console
+→ Setup → App integrity → App signing — has to be **added to the array, not
+substituted**, or deep links break in every internal build.
+
+Note that page shows both a SHA-1 and a SHA-256. Digital Asset Links accepts
+**only** the SHA-256; the SHA-1 from that same screen belongs on the Google
+Maps API key restriction instead. `build.py` rejects a SHA-1 pasted here.
+
+### Things that silently break this
+
+The association files fail quietly — the OS just stops intercepting links and
+visitors land on `404.html` — so `build.py` checks what it can at build time:
+both files present in `_site`, no placeholder Team ID, and no SHA-1 where a
+SHA-256 belongs.
+
+What it cannot check is the serving layer:
+
+- **No redirects.** Not `http`→`https`, not `www`→apex. A redirect is a hard
+  failure.
+- **`apple-app-site-association` has no file extension** and Apple wants it
+  served as `application/json`. GitHub Pages sets content-type by extension
+  and offers no way to override headers, so this is the one piece that may
+  need Cloudflare in front of Pages with a Transform Rule.
+
+Verify after any deploy that touches this:
+
+```bash
+curl -sSI https://luminocityapp.com/.well-known/apple-app-site-association
+curl -sS  https://luminocityapp.com/.well-known/assetlinks.json | jq .
+curl -sS  https://app-site-association.cdn-apple.com/a/v1/luminocityapp.com
+```
+
+The last one is Apple's own CDN cache — it shows what Apple actually fetched
+and parsed, rather than what this host believes it served. Google hosts an
+equivalent checker for the Android side at
+https://developers.google.com/digital-asset-links/tools/generator
 
 ## Deployment, and the one setting it depends on
 

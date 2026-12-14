@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["GJC5DTSX23.com.luminocity.app"],
+        "components": [
+          {
+            "/": "/add-friend/*",
+            "comment": "Invite QR codes and shared add-friend links open in the app."
+          }
+        ]
+      }
+    ]
+  }
+}

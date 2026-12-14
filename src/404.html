@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuminoCity</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* Page-specific layout only — colors, fonts, and .brand/.store-btn base
+     styles come from site.css. Centered single column with no nav: this is
+     a utility page with no place in the site navigation.
+     Paths here are absolute, not relative, because this page is served
+     for arbitrary URL depths (/add-friend/nick is one level down, but a
+     mistyped /a/b/c is three). */
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  main { max-width: 360px; text-align: center; }
+  .brand { justify-content: center; margin-bottom: 28px; }
+  p.status { color: var(--text-secondary); font-size: 15px; margin-bottom: 24px; }
+  .store-row { flex-direction: column; }
+  .store-btn { justify-content: center; background: var(--surface); color: var(--text); }
+  .handle { color: var(--text); font-weight: 700; }
+  #stores[hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="brand"><span class="brand-dot"></span>LuminoCity</div>
+  <p class="status" id="status">That page doesn't exist.</p>
+  <div class="store-row" id="stores" hidden>
+    <a class="store-btn primary" href="https://apps.apple.com/app/id6798913821">Download on the App Store</a>
+    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.luminocity.app">Get it on Google Play</a>
+  </div>
+  <p class="status" id="home"><a href="/">Go to luminocityapp.com</a></p>
+</main>
+
+<script>
+(function () {
+  // GitHub Pages serves this page for every unmatched path, which is the
+  // only way a static host can answer a dynamic URL like
+  // /add-friend/<username>. The HTTP status stays 404; no user sees it.
+  //
+  // This page is reached ONLY by visitors without the app installed. When
+  // the app is installed, iOS and Android intercept the universal link
+  // before any HTTP request is made, straight from the association files
+  // in /.well-known/. So this is purely the "get the app" path.
+  var IOS_URL = "https://apps.apple.com/app/id6798913821";
+  var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.luminocity.app";
+
+  var statusEl = document.getElementById("status");
+  var storesEl = document.getElementById("stores");
+  var homeEl = document.getElementById("home");
+
+  // Only /add-friend/<username> is an invite. Everything else really is a
+  // 404 and must NOT be bounced to the App Store -- a mistyped link to
+  // /privacy should offer the site, not a download.
+  var match = window.location.pathname.match(/^\/add-friend\/([^\/]+)\/?$/);
+  if (!match) return;
+
+  var username;
+  try {
+    username = decodeURIComponent(match[1]);
+  } catch (e) {
+    // Malformed percent-encoding: fall back to the raw segment rather than
+    // throwing, so the page still offers the download.
+    username = match[1];
+  }
+
+  // textContent, never innerHTML: the username comes from the URL and is
+  // attacker-controlled.
+  statusEl.textContent = "";
+  var strong = document.createElement("span");
+  strong.className = "handle";
+  strong.textContent = "@" + username;
+  statusEl.appendChild(strong);
+  statusEl.appendChild(
+    document.createTextNode(" invited you to LuminoCity. Get the app, then open this link again to add them.")
+  );
+
+  storesEl.hidden = false;
+  homeEl.hidden = true;
+
+  function detectPlatform() {
+    var uaData = navigator.userAgentData;
+    if (uaData && Array.isArray(uaData.brands)) {
+      // userAgentData.platform covers Android reliably; it has no iOS
+      // equivalent (Apple doesn't ship UA-CH), so iOS still falls through
+      // to the userAgent string check below.
+      var platform = (uaData.platform || "").toLowerCase();
+      if (platform === "android") return "android";
+    }
+
+    var ua = navigator.userAgent || "";
+    if (/android/i.test(ua)) return "android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+
+    // iPadOS 13+ reports as "Macintosh" in the UA string, distinguishable
+    // from a real Mac only by touch support.
+    if (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return "ios";
+
+    return "unknown";
+  }
+
+  // Deliberately NOT auto-redirecting to the store. An invite link is also
+  // what someone lands on when they already have the app but App Link
+  // verification has not completed yet (Android re-verifies in the
+  // background after install, and it can lag). Bouncing them straight out
+  // to the Play Store listing for an app they already have is a dead end,
+  // whereas showing the buttons lets them choose.
+  var platform = detectPlatform();
+  if (platform === "unknown") {
+    storesEl.hidden = true;
+    homeEl.hidden = false;
+    statusEl.appendChild(document.createElement("br"));
+    statusEl.appendChild(
+      document.createTextNode("LuminoCity is a phone app — open this link on your phone.")
+    );
+  }
+})();
+</script>
+
+</body>
+</html>
